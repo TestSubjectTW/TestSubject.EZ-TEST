@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 4%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 4%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 0 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 29%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 80%;
+    --accent: 0 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 47%;
+    --input: 0 0% 15%;
+    --ring: 0 100% 41%;
+    --radius: 0rem;
+    --surgical-red: #D10000;
+    --font-heading: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-black text-white font-body;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  ::selection {
+    background: #D10000;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #D10000 !important;
+    outline-offset: 2px;
+  }
+}
+
+/* Nav hover strikethrough effect */
+.nav-link {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #D10000;
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link:hover {
+  font-family: var(--font-mono);
+  color: #cccccc;
+}
+
+/* Glitch animation for brand name */
+@keyframes glitch-in {
+  0% { opacity: 0; transform: translateX(-4px); filter: blur(2px); }
+  30% { opacity: 0.7; transform: translateX(2px); filter: blur(0px); }
+  60% { opacity: 0.5; transform: translateX(-1px); }
+  100% { opacity: 1; transform: translateX(0); filter: blur(0); }
+}
+
+.glitch-enter {
+  animation: glitch-in 0.6s ease forwards;
+}
+
+/* Pulsing status dot */
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.pulse-dot {
+  animation: pulse-red 2s ease-in-out infinite;
+}
+
+/* Welcome text fade in */
+@keyframes welcome-reveal {
+  0% { opacity: 0; letter-spacing: 0.3em; }
+  100% { opacity: 1; letter-spacing: -0.02em; }
+}
+
+.welcome-text {
+  animation: welcome-reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scan line animation for Spoofer page */
+@keyframes scan {
+  0% { left: -2px; }
+  100% { left: 100%; }
+}
+
+.scan-line {
+  animation: scan 3s linear infinite;
+}
+
+/* Gentle float for hero title */
+@keyframes float-title {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.float-title {
+  animation: float-title 6s ease-in-out infinite;
+}
+
+/* Decrypt hover effect */
+@keyframes decrypt {
+  0% { opacity: 0.4; }
+  50% { opacity: 0.9; }
+  100% { opacity: 1; }
+}
+
+/* Module borders */
+.data-module {
+  border: 1px solid #1a1a1a;
+  position: relative;
+}
+
+.data-module::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 8px; height: 8px;
+  border-top: 1px solid #D10000;
+  border-left: 1px solid #D10000;
+}
+
+.data-module::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 8px; height: 8px;
+  border-bottom: 1px solid #D10000;
+  border-right: 1px solid #D10000;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: #D10000; }
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-text { animation: none; opacity: 1; letter-spacing: -0.02em; }
+  .glitch-enter { animation: none; opacity: 1; }
+  .pulse-dot { animation: none; }
+  .scan-line { animation: none; }
+}
